@@ -141,3 +141,16 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Rust / Tauri
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Сборка сервера (артефакты .exe идут в GitHub Releases)
+dist-server/
+cloudflared.exe
+
+# Tauri build artifacts
+*.exe
+*.msi
+*.exe.stackdump

@@ -6,7 +6,11 @@
   "scripts": {
     "start": "electron .",
     "build": "esbuild renderer.js --bundle --outfile=renderer.bundle.js --platform=browser",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "tauri": "tauri",
+    "app:dev": "tauri dev",
+    "app:build": "tauri build",
+    "server": "node signaling-server/server.js"
   },
   "repository": {
     "type": "git",
@@ -21,9 +25,11 @@
   },
   "homepage": "https://github.com/ma1nfRame-dev/sync_yndmusic#readme",
   "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1",
     "electron": "^44.4.3",
     "esbuild": "^0.28.2",
-    "eslint": "^10.11.0"
+    "eslint": "^10.11.0",
+    "postject": "^1.0.0-alpha.6"
   },
   "dependencies": {
     "@dvxch/yandex-music": "^0.3.0",

@@ -1,0 +1,16 @@
+{
+  "name": "signaling-server",
+  "version": "2.0.0",
+  "description": "Signaling-сервер для Sync YND Music (rooms, presence, heartbeat)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "ws": "^8.21.3"
+  }
+}

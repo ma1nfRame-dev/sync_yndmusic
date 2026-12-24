@@ -8,6 +8,11 @@
   Desktop-приложение для синхронного прослушивания Яндекс Музыки.
 </p>
 
+> 🦀 **v2 — миграция на Tauri + Rust.** Бэкенд переписан с Node/Electron на Rust
+> (`src-tauri/`): мгновенный запуск, дистрибутив в разы меньше, никакого bundled Chromium.
+> Signaling-сервер обновлён до v2: presence, heartbeat, реконнект, автоповышение хоста.
+> Electron-версия осталась в корне как legacy (`main.js`, `renderer.js`); новый UI — в `ui/`.
+
 <p align="center">
 
 ![Electron](https://img.shields.io/badge/Electron-2B2E3A?style=for-the-badge\&logo=electron\&logoColor=9FEAF9)
@@ -49,19 +54,31 @@
 ### Requirements
 
 * [Node.js](https://nodejs.org/)
+* [Rust](https://rustup.rs/) (для Tauri-версии)
 * Yandex Music account
 
-### Installation
+### Tauri-версия (основная)
 
 ```bash
 git clone https://github.com/ma1nfRame-dev/sync_yndmusic.git
 cd sync_yndmusic
 npm install
+npm run app:dev      # запуск в режиме разработки
+npm run app:build    # сборка релиза (NSIS-установщик в src-tauri/target/release/bundle)
 ```
 
-### Run
+### Signaling-сервер
 
 ```bash
+cd signaling-server
+npm install
+npm start            # ws://localhost:8080, PORT/MAX_ROOM_SIZE через env
+```
+
+### Legacy Electron-версия
+
+```bash
+npm install
 npm start
 ```
 
@@ -75,7 +92,11 @@ npm start
 Room: my-room
 ```
 
-После подключения приложение автоматически устанавливает соединение и синхронизирует воспроизведение.
+Подключения устойчивы: signaling-сервер v2 рассылает `joined / peer-joined /
+peer-left / host-promoted`, отсекает «мертвые» соединения по heartbeat и
+переживает кривые сообщения без падений. Клиент автоматически переподключается
+с экспоненциальным backoff; при переподключении слушателя хост повторно
+передаёт плейлист, текущий трек и позицию.
 
 ---
 
